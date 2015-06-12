@@ -31,10 +31,11 @@ This problem only exists on reference types (classes) through.
 
 ### Reference Cycles Detection
 
-This problem should be best avoided by class design.
+1. This problem should be best avoided by system design
+2. We will implement some kinds of detection at compile time to detect most obvious reference cycles
+3. At runtime, most C++ memory leak detection tools can be used to detect this problem
+4. Use C# IDisposable design pattern to release resources (e.g. file handles) instead of destructors (which is recommend by C++ but not here). Thus even when memory leak occurs, the resources are still released properly. Yes we support C# using blocks
 
-We will implement some kinds of detection at compile time to avoid most obvious reference cycles.
+## Further Optimization (not implemented yet)
 
-At runtime, most C++ memory leak detection tools can be used to detect this problem.
-
-Use C# IDisposable design pattern to release resources (e.g. file handles) instead of destructors (which is recommend by C++ but not here). Thus even when memory leak occurs, the resources are still released properly. Yes we support C# using blocks.
+Escape Analysis (to put more objects on stack)
